@@ -1,5 +1,4 @@
-Welcome to the rajashekar-reddy-resume wiki!
-# Safe Manual Deployment to GitHub Pages
+ ## Manual Deployment to GitHub Pages
 
 This guide provides a step-by-step approach for safely deploying a Vite project manually to GitHub Pages using the `gh-pages` branch.
 
@@ -31,7 +30,21 @@ npm run build
 ```
 
 ---
-## **Step 3: Create and Switch to the `gh-pages` Branch**
+## **Step 3: Validate Locally**
+Before deploying, run the project locally to verify that everything works as expected:
+
+```sh
+npm run dev
+```
+
+This will start a local development server, and you can preview your site at:
+```
+http://localhost:5173/
+```
+Ensure that all pages, styles, and functionality are working correctly.
+
+---
+## **Step 4: Create and Switch to the `gh-pages` Branch**
 
 ```sh
 git checkout --orphan gh-pages
@@ -40,7 +53,7 @@ git checkout --orphan gh-pages
 This creates a new `gh-pages` branch without any history.
 
 ---
-## **Step 4: Remove All Files Except `dist/`**
+## **Step 5: Remove All Files Except `dist/`**
 To avoid unnecessary files in your deployment, delete everything except `dist/`:
 
 ```sh
@@ -57,7 +70,7 @@ Remove-Item dist -Recurse -Force
 ```
 
 ---
-## **Step 5: Commit and Push to `gh-pages`**
+## **Step 6: Commit and Push to `gh-pages`**
 ```sh
 git add .
 git commit -m "Deploy to GitHub Pages"
@@ -67,7 +80,7 @@ git push origin gh-pages --force
 This pushes the build files to `gh-pages`.
 
 ---
-## **Step 6: Enable GitHub Pages**
+## **Step 7: Enable GitHub Pages**
 1. Go to your GitHub repository.
 2. Navigate to **Settings** > **Pages**.
 3. Under **Branch**, select `gh-pages` and click **Save**.
@@ -77,7 +90,7 @@ This pushes the build files to `gh-pages`.
    ```
 
 ---
-## **Step 7: Verify Deployment**
+## **Step 8: Verify Deployment**
 After a few minutes, check the URL to ensure the site is live. If you encounter issues:
 - Verify the `base` value in `vite.config.ts`.
 - Check GitHub Pages settings.
@@ -86,4 +99,3 @@ After a few minutes, check the URL to ensure the site is live. If you encounter 
 ---
 ### 🎉 **Deployment Completed!**
 Your Vite project is now hosted on GitHub Pages. You can repeat these steps whenever you need to update the site.
-
